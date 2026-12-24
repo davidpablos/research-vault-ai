@@ -1,0 +1,15 @@
+.git
+.venv
+.env
+.env.*
+corpora.toml
+policy.toml
+traces
+*.sqlite
+*.sqlite3
+*.sqlite-*
+__pycache__
+.pytest_cache
+.ruff_cache
+tests
+evals

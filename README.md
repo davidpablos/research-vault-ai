@@ -19,13 +19,25 @@ Markdown is the source of truth; the SQLite index is a rebuildable derivative.
 
 ## Quickstart
 
-Requirements: Python 3.12+ and [`uv`](https://docs.astral.sh/uv/).
+Requirements: Python 3.12+ managed by [`uv`](https://docs.astral.sh/uv/) (keeps the host Python completely clean) and optionally Docker or rootless Podman for OS-level sandboxing.
 
 ```bash
 cp .env.example .env
 cp corpora.toml.example corpora.toml
 uv sync
 uv run pytest
+```
+
+### Sandboxed execution (Docker / Podman)
+
+No external database containers are required (`SQLite FTS5` + `fastembed` run embedded), but the included `Dockerfile` lets you run the app isolated from the host:
+
+- **Offline plane (`index` / MCP server):** run with `--network=none` and mount `read_roots` as `:ro` so the process has zero network access and cannot see the rest of `$HOME`.
+- **Online plane (`research`):** mount only the active profile's `write_root` and pass API keys via `--env-file .env`.
+
+```bash
+docker build -t research-vault-ai .
+docker run --rm --network=none research-vault-ai -c "import rva; print(rva.__version__)"
 ```
 
 ## Evaluation Results
