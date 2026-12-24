@@ -1,0 +1,22 @@
+# Copy this file to corpora.toml (gitignored) and adjust your local paths.
+# write_root: sole directory where rva writes (sources/, briefs/, topics/, records/, mocs/, _inbox/)
+# read_roots: directories indexed in place without ever modifying files
+# index_dir:  derived SQLite index, always stored outside the vault
+
+[corpus.personal]
+write_root = "~/Obsidian/Personal/04-Recursos/Research"
+read_roots = [
+  "~/Obsidian/Personal/01-Sistemas",
+  "~/Obsidian/Personal/03-Estudios",
+]
+index_dir = "~/.local/share/research-vault-ai/personal"
+
+[corpus.cpts]
+write_root = "~/Obsidian/CPTS/Research"
+read_roots = ["~/Obsidian/CPTS"]
+index_dir = "~/.local/share/research-vault-ai/cpts"
+
+[corpus.sandbox]
+write_root = "~/rva-sandbox"
+read_roots = ["/usr/share/doc/arch-wiki/html"]
+index_dir = "~/.local/share/research-vault-ai/sandbox"
