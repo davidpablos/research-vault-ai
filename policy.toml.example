@@ -1,0 +1,25 @@
+# Client-side MCP permission policy (Phase 4 — Harness).
+# Copy to policy.toml (gitignored).
+# Policies: "auto" (allow silently), "ask" (prompt user), "deny" (block always).
+# ToolAnnotations from MCP servers are untrusted hints unless trusted = true.
+
+[unknown]
+default = "ask"
+
+[server.rva-read]
+default = "auto"
+trusted = true
+
+[server.rva-organizer]
+default = "ask"
+trusted = true
+
+[server.git]
+default = "ask"
+trusted = false
+
+[server.git.tools]
+git_log = "auto"
+git_status = "auto"
+git_diff = "auto"
+git_push = "deny"

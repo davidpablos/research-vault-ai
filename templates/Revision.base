@@ -1,0 +1,16 @@
+filters:
+  or:
+    - 'file.folder.contains("_inbox")'
+    - 'reviewed == false'
+views:
+  - type: table
+    name: Cola de Revisión
+    order:
+      - file.name
+      - proposal_type
+      - proposal_for
+      - doc_type
+      - status
+      - trust
+      - destructive
+      - updated

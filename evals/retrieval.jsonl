@@ -1,0 +1,10 @@
+{"id": "r-001", "query": "cómo activar compresión compress=zstd:3 en btrfs", "lang": "es", "expected": ["sistemas/btrfs-arch.md#Btrfs"], "kind": "exact", "origin": "seed", "added": "2026-12-28"}
+{"id": "r-002", "query": "nmap -sV -sC escaneo servicios active directory", "lang": "es", "expected": ["cpts/kerberoasting-cpts.md#Escaneo de Servicios"], "kind": "exact", "origin": "seed", "added": "2026-12-28"}
+{"id": "r-003", "query": "extraer tickets TGS con impacket-GetUserSPNs kerberoasting", "lang": "es", "expected": ["cpts/kerberoasting-cpts.md#Extracción de Tickets TGS"], "kind": "concept", "origin": "seed", "added": "2026-12-28"}
+{"id": "r-004", "query": "teorema espectral operadores autoadjuntos base ortonormal autovectores", "lang": "es", "expected": ["estudios/teorema-espectral.md#Operadores Autoadjuntos"], "kind": "concept", "origin": "seed", "added": "2026-12-28"}
+{"id": "r-005", "query": "descomposición valores singulares SVD matriz ortogonal", "lang": "es", "expected": ["estudios/teorema-espectral.md#Descomposición en Valores Singulares"], "kind": "concept", "origin": "seed", "added": "2026-12-28"}
+{"id": "r-006", "query": "saturación pool PgBouncer svc-pricing-api statement_timeout", "lang": "es", "expected": ["records/incidents/inc-2026-041.md#Impacto y Causa Raíz"], "kind": "structured", "origin": "seed", "added": "2026-12-28"}
+{"id": "r-007", "query": "pgvector HNSW vector_cosine_ops docker RFC-012", "lang": "es", "expected": ["records/rfcs/rfc-012-pgvector.md#Decisión"], "kind": "concept", "origin": "seed", "added": "2026-12-28"}
+{"id": "r-008", "query": "journalctl logs de errores del arranque systemd", "lang": "es", "expected": ["sistemas/btrfs-arch.md#Systemd"], "kind": "exact", "origin": "seed", "added": "2026-12-28"}
+{"id": "r-009", "query": "how to configure zstd compression on btrfs subvolume", "lang": "en", "expected": ["sistemas/btrfs-arch.md#Btrfs"], "kind": "crosslingual", "origin": "seed", "added": "2026-12-28"}
+{"id": "r-010", "query": "receta de paella valenciana tradicional con conejo", "lang": "es", "expected": [], "kind": "no_answer", "origin": "seed", "added": "2026-12-28"}

@@ -1,0 +1,15 @@
+filters:
+  or:
+    - 'status == "superseded"'
+    - 'status == "deprecated"'
+    - 'injection_suspected == true'
+views:
+  - type: table
+    name: Vigencia y Salud
+    order:
+      - file.name
+      - doc_type
+      - status
+      - superseded_by
+      - trust
+      - updated

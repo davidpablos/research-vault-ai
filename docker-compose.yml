@@ -1,0 +1,120 @@
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: rva-postgres
+    restart: "no"
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-rva}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-rva_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-research_vault}
+    ports:
+      # Bound strictly to loopback so the DB is never exposed on LAN
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - rva_pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    networks:
+      - rva_internal
+      - rva_host
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-rva} -d ${POSTGRES_DB:-research_vault}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Plane 3 (Offline): index + MCP server on internal network ONLY (zero internet egress)
+  rva-offline:
+    build: .
+    image: research-vault-ai:latest
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-rva}:${POSTGRES_PASSWORD:-rva_dev_password}@postgres:5432/${POSTGRES_DB:-research_vault}
+      FASTEMBED_CACHE_PATH: /cache/fastembed
+    volumes:
+      - rva_model_cache:/cache/fastembed
+      - ./corpora.toml:/app/corpora.toml:ro
+      - ${RVA_WRITE_ROOT:-./evals/fixtures}:/data/write:rw
+      - ${RVA_READ_ROOT:-./evals/fixtures}:/data/read:ro
+    networks:
+      - rva_internal
+    profiles: ["offline"]
+    command: ["mcp", "--corpus", "${RVA_CORPUS:-personal}", "--toolset", "read"]
+
+  # Plane 3 (Streamable HTTP, loopback only, Bearer auth + Origin validation)
+  rva-mcp-http:
+    build: .
+    image: research-vault-ai:latest
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-rva}:${POSTGRES_PASSWORD:-rva_dev_password}@postgres:5432/${POSTGRES_DB:-research_vault}
+      RVA_MCP_BEARER_TOKEN: ${RVA_MCP_BEARER_TOKEN:-change-me-local-only}
+      FASTEMBED_CACHE_PATH: /cache/fastembed
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - rva_model_cache:/cache/fastembed
+      - ./corpora.toml:/app/corpora.toml:ro
+      - ${RVA_WRITE_ROOT:-./evals/fixtures}:/data/write:rw
+      - ${RVA_READ_ROOT:-./evals/fixtures}:/data/read:ro
+    networks:
+      - rva_internal
+      - rva_host
+    profiles: ["http"]
+    command:
+      [
+        "mcp",
+        "--corpus",
+        "${RVA_CORPUS:-personal}",
+        "--toolset",
+        "read",
+        "--transport",
+        "streamable-http",
+        "--host",
+        "0.0.0.0",
+        "--port",
+        "8765",
+      ]
+
+  # Plane 1 (Online): research agent & web fetcher (has internet + internal DB)
+  rva-research:
+    build: .
+    image: research-vault-ai:latest
+    restart: "no"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-rva}:${POSTGRES_PASSWORD:-rva_dev_password}@postgres:5432/${POSTGRES_DB:-research_vault}
+      FASTEMBED_CACHE_PATH: /cache/fastembed
+    volumes:
+      - rva_model_cache:/cache/fastembed
+      - ./corpora.toml:/app/corpora.toml:ro
+      - ./traces:/app/traces:rw
+      - ${RVA_WRITE_ROOT:-./evals/fixtures}:/data/write:rw
+    networks:
+      - rva_internal
+      - rva_egress
+    profiles: ["research"]
+    command: ["--help"]
+
+networks:
+  rva_internal:
+    driver: bridge
+    internal: true
+  rva_host:
+    driver: bridge
+  rva_egress:
+    driver: bridge
+
+volumes:
+  rva_pgdata:
+  rva_model_cache:

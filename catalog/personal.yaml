@@ -1,0 +1,84 @@
+# Entity & topic normalization catalog for personal corpus (Linux, Arch, Mathematics).
+entities:
+  # --- Systems & Linux ---
+  btrfs:
+    canonical: "btrfs"
+    kind: filesystem
+    aliases:
+      - btrfs
+      - b-tree fs
+      - butterfs
+  systemd:
+    canonical: "systemd"
+    kind: init
+    aliases:
+      - systemd
+      - systemctl
+      - journalctl
+  arch-linux:
+    canonical: "arch-linux"
+    kind: os
+    aliases:
+      - arch
+      - archlinux
+      - arch-linux
+      - pacman
+
+  # --- Mathematics & Studies ---
+  algebra-lineal:
+    canonical: "algebra-lineal"
+    kind: math-topic
+    aliases:
+      - algebra lineal
+      - álgebra lineal
+      - linear algebra
+      - alg-lineal
+      - matrices
+      - espacios vectoriales
+  analisis-real:
+    canonical: "analisis-real"
+    kind: math-topic
+    aliases:
+      - analisis real
+      - análisis real
+      - calculo
+      - cálculo
+      - calculus
+      - real analysis
+  probabilidad-estadistica:
+    canonical: "probabilidad-estadistica"
+    kind: math-topic
+    aliases:
+      - probabilidad
+      - estadistica
+      - estadística
+      - probability
+      - statistics
+      - probabilidad y estadistica
+      - probabilidad y estadística
+  optimizacion:
+    canonical: "optimizacion"
+    kind: math-topic
+    aliases:
+      - optimizacion
+      - optimización
+      - optimization
+      - convex optimization
+      - optimizacion convexa
+  ecuaciones-diferenciales:
+    canonical: "ecuaciones-diferenciales"
+    kind: math-topic
+    aliases:
+      - edo
+      - edp
+      - ecuaciones diferenciales
+      - differential equations
+  matematica-discreta:
+    canonical: "matematica-discreta"
+    kind: math-topic
+    aliases:
+      - matematica discreta
+      - matemática discreta
+      - discrete math
+      - teoria de grafos
+      - combinatoria

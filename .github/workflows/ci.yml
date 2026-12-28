@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "reference/**"]
+  pull_request:
+
+jobs:
+  test-and-evals:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: pgvector/pgvector:pg17
+        env:
+          POSTGRES_USER: rva
+          POSTGRES_PASSWORD: rva_dev_password
+          POSTGRES_DB: research_vault
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U rva -d research_vault"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=10
+
+    env:
+      CI: "true"
+      DATABASE_URL: postgresql://rva:rva_dev_password@127.0.0.1:5432/research_vault
+
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: uv sync
+      - name: Verify no PyTorch dependency
+        run: |
+          if uv tree | grep -qi torch; then
+            echo "PyTorch must not be installed in core runtime"
+            exit 1
+          fi
+      - name: Lint (ruff)
+        run: uv run ruff check src tests evals sandbox.py
+      - name: Run full unit, PostgreSQL + pgvector integration, security, and retrieval eval suite
+        run: uv run pytest -v

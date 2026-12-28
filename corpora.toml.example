@@ -1,7 +1,13 @@
 # Copy this file to corpora.toml (gitignored) and adjust your local paths.
 # write_root: sole directory where rva writes (sources/, briefs/, topics/, records/, mocs/, _inbox/)
 # read_roots: directories indexed in place without ever modifying files
-# index_dir:  derived SQLite index, always stored outside the vault
+# state_dir:  local non-DB client state (e.g., MCP tool hash pins), stored outside the vault
+# All vectors, full-text tsvectors, and JSONB metadata live in PostgreSQL + pgvector.
+
+[defaults]
+database_url = "postgresql://rva:rva_dev_password@127.0.0.1:5432/research_vault"
+embed_model = "intfloat/multilingual-e5-small"
+embed_dim = 384
 
 [corpus.personal]
 write_root = "~/Obsidian/Personal/04-Recursos/Research"
@@ -9,14 +15,22 @@ read_roots = [
   "~/Obsidian/Personal/01-Sistemas",
   "~/Obsidian/Personal/03-Estudios",
 ]
-index_dir = "~/.local/share/research-vault-ai/personal"
+state_dir = "~/.local/share/research-vault-ai/personal"
+catalog_path = "catalog/personal.yaml"
 
 [corpus.cpts]
 write_root = "~/Obsidian/CPTS/Research"
 read_roots = ["~/Obsidian/CPTS"]
-index_dir = "~/.local/share/research-vault-ai/cpts"
+state_dir = "~/.local/share/research-vault-ai/cpts"
+catalog_path = "catalog/cpts.yaml"
 
 [corpus.sandbox]
 write_root = "~/rva-sandbox"
 read_roots = ["/usr/share/doc/arch-wiki/html"]
-index_dir = "~/.local/share/research-vault-ai/sandbox"
+state_dir = "~/.local/share/research-vault-ai/sandbox"
+
+[corpus.work]
+write_root = "~/work-kb"
+read_roots = ["~/work-kb"]
+state_dir = "~/.local/share/research-vault-ai/work"
+catalog_path = "catalog/work.yaml"

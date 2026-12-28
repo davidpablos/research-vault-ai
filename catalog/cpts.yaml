@@ -1,0 +1,49 @@
+# Entity normalization catalog for CPTS corpus (MITRE ATT&CK techniques & tools).
+entities:
+  T1558.003:
+    canonical: "T1558.003 (Kerberoasting)"
+    kind: technique
+    aliases:
+      - kerberoasting
+      - kerberoast
+      - T1558.003
+      - spn-roasting
+  T1558.004:
+    canonical: "T1558.004 (AS-REP Roasting)"
+    kind: technique
+    aliases:
+      - as-rep roasting
+      - asreproast
+      - as-rep-roasting
+      - T1558.004
+  T1550.002:
+    canonical: "T1550.002 (Pass the Hash)"
+    kind: technique
+    aliases:
+      - pass the hash
+      - pth
+      - pass-the-hash
+      - T1550.002
+  T1003.006:
+    canonical: "T1003.006 (DCSync)"
+    kind: technique
+    aliases:
+      - dcsync
+      - dc-sync
+      - T1003.006
+  T1558.001:
+    canonical: "T1558.001 (Golden Ticket)"
+    kind: technique
+    aliases:
+      - golden ticket
+      - golden-ticket
+      - T1558.001
+  T1090:
+    canonical: "T1090 (Pivoting & Proxy)"
+    kind: technique
+    aliases:
+      - pivoting
+      - ligolo-ng
+      - chisel
+      - socks-proxy
+      - T1090

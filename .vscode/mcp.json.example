@@ -1,0 +1,19 @@
+{
+  "servers": {
+    "rva-personal-read": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "rva", "mcp", "--corpus", "personal", "--toolset", "read"]
+    },
+    "rva-personal-organizer": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "rva", "mcp", "--corpus", "personal", "--toolset", "organizer"]
+    },
+    "rva-cpts-read": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "rva", "mcp", "--corpus", "cpts", "--toolset", "read"]
+    }
+  }
+}

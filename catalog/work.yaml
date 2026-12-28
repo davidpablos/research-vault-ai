@@ -1,0 +1,34 @@
+# Entity normalization catalog for work corpus (services, teams, systems).
+entities:
+  svc-pricing-api:
+    canonical: "svc-pricing-api"
+    kind: service
+    aliases:
+      - svc-pricing-api
+      - pricing-api
+      - pricing
+      - pricing service
+  svc-auth-engine:
+    canonical: "svc-auth-engine"
+    kind: service
+    aliases:
+      - svc-auth-engine
+      - auth-engine
+      - banking-auth-engine
+      - auth
+  svc-orders:
+    canonical: "svc-orders"
+    kind: service
+    aliases:
+      - svc-orders
+      - orders-api
+      - order-service
+      - orders
+  platform-postgres:
+    canonical: "platform-postgres"
+    kind: infrastructure
+    aliases:
+      - platform-postgres
+      - postgres
+      - postgresql
+      - pg-primary

@@ -1,0 +1,17 @@
+# 5 fixed research questions for comparing workflow vs autonomous agent (Phase 1 Session 1.5)
+questions:
+  - id: rq-01
+    topic: linux-sistemas
+    question: "How does Btrfs zstd compression compare across levels 1, 3, and 6 on NVMe SSDs?"
+  - id: rq-02
+    topic: pgvector
+    question: "How do HNSW and IVFFlat indexes in PostgreSQL pgvector trade off recall, memory, and build time?"
+  - id: rq-03
+    topic: active-directory
+    question: "How does Kerberoasting (T1558.003) differ between RC4 and AES256 service tickets and how is it detected?"
+  - id: rq-04
+    topic: mcp-security
+    question: "What are MCP tool poisoning and rug-pull attacks and how do client-side hash pinning and policies mitigate them?"
+  - id: rq-05
+    topic: matematicas
+    question: "What are the key hypotheses needed to extend the spectral theorem from finite-dimensional to compact self-adjoint operators?"
